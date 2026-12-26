@@ -1,0 +1,40 @@
+[package]
+name = "kinoform"
+version = "0.1.0"
+edition = "2024"
+description = "Lightweight, open-source non-linear video editor for Linux built in Rust with native MCP AI editing support"
+license = "MIT"
+repository = "https://github.com/Reno-666/kinoform"
+keywords = ["video-editor", "linux", "ffmpeg", "mcp", "rust"]
+categories = ["multimedia::video"]
+
+[features]
+default = ["desktop"]
+desktop = ["dep:tao", "dep:wry", "dep:png", "dep:rfd"]
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+clap = { version = "4", features = ["derive"] }
+futures-util = "0.3"
+percent-encoding = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "io-std", "signal", "sync", "process", "fs", "time"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Native Linux desktop shell (WebKitGTK 4.1 + GTK3)
+png = { version = "0.17", optional = true }
+rfd = { version = "0.15", default-features = false, features = ["gtk3"], optional = true }
+tao = { version = "0.32", optional = true }
+wry = { version = "0.50", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

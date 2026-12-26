@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Kinoform
+GenericName=Video Editor
+Comment=Lightweight non-linear video editor in Rust with native MCP AI editing
+Exec=kinoform %F
+Icon=kinoform
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;AudioVideoEditing;Graphics;
+MimeType=application/x-kinoform-project;video/mp4;video/x-matroska;video/webm;video/quicktime;
+StartupNotify=true
+StartupWMClass=kinoform
+Keywords=video;editor;timeline;ffmpeg;mcp;ai;film;montage;

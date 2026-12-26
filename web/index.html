@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="atelier">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinoform — Film Atelier</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a href="#workspace-main" class="skip-link">Skip to editing stage</a>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Top Studio Header Bar -->
+    <header class="studio-topbar" role="banner">
+      <div class="topbar-left">
+        <div class="brand-mark" aria-label="Kinoform Studio">
+          <img src="/favicon.svg" alt="" width="24" height="24" aria-hidden="true" />
+          <span class="brand-wordmark">Kinoform</span>
+          <span class="brand-edition">ATELIER</span>
+        </div>
+
+        <span class="topbar-divider" aria-hidden="true"></span>
+
+        <div class="project-title-wrap">
+          <label for="project-name-input" class="sr-only">Project name</label>
+          <input
+            id="project-name-input"
+            class="project-name-input"
+            type="text"
+            value="Untitled Film"
+            spellcheck="false"
+            aria-label="Project name"
+          />
+          <span class="dirty-dot" id="dirty-indicator" title="Unsaved changes" hidden></span>
+        </div>
+
+        <div class="topbar-group" role="group" aria-label="Project file actions">
+          <button class="icon-btn" id="btn-new-project" data-icon="filePlus" aria-label="New project" title="New Project"></button>
+          <button class="icon-btn" id="btn-open-project" data-icon="folderOpen" aria-label="Open project" title="Open Project (.kform)"></button>
+          <button class="icon-btn" id="btn-save-project" data-icon="save" aria-label="Save project" title="Save Project (Ctrl+S)"></button>
+        </div>
+
+        <span class="topbar-divider" aria-hidden="true"></span>
+
+        <div class="topbar-group" role="group" aria-label="History">
+          <button class="icon-btn" id="btn-undo" data-icon="undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled></button>
+          <button class="icon-btn" id="btn-redo" data-icon="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled></button>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="aspect-segmented" role="group" aria-label="Canvas aspect ratio">
+          <button class="seg-btn active" data-aspect="16:9" data-w="1920" data-h="1080">16:9</button>
+          <button class="seg-btn" data-aspect="9:16" data-w="1080" data-h="1920">9:16</button>
+          <button class="seg-btn" data-aspect="1:1" data-w="1080" data-h="1080">1:1</button>
+          <button class="seg-btn" data-aspect="4:5" data-w="1080" data-h="1350">4:5</button>
+          <button class="seg-btn" data-aspect="2.39:1" data-w="2560" data-h="1072">2.39</button>
+        </div>
+        <select id="fps-select" class="compact-select" aria-label="Frame rate">
+          <option value="24">24 fps</option>
+          <option value="25">25 fps</option>
+          <option value="30" selected>30 fps</option>
+          <option value="60">60 fps</option>
+        </select>
+      </div>
+
+      <div class="topbar-right">
+        <button class="mcp-pill" id="btn-mcp-status" type="button" aria-label="Open MCP AI Studio">
+          <span class="mcp-pulse" aria-hidden="true"></span>
+          <span>MCP</span>
+          <span class="mcp-count" id="mcp-tool-badge">34</span>
+        </button>
+
+        <button class="icon-btn" id="btn-shortcuts" data-icon="keyboard" aria-label="Keyboard shortcuts" title="Keyboard Shortcuts (?)"></button>
+        <button class="icon-btn" id="btn-theme-toggle" data-icon="sun" aria-label="Toggle light or dark theme" title="Switch Dark / Paper Theme"></button>
+
+        <button class="btn-primary" id="btn-export-open" type="button">
+          <span class="btn-icon" data-icon="filmExport" aria-hidden="true"></span>
+          <span>Export</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Workspace -->
+    <main class="workspace-upper" id="workspace-main">
+      <!-- Left Vertical Tool Rail -->
+      <nav class="studio-rail" aria-label="Asset and effect libraries">
+        <button class="rail-btn active" data-panel="media" aria-label="Media Bin" title="Media Bin">
+          <span data-icon="clapperboard" aria-hidden="true"></span>
+          <span class="rail-label">Media</span>
+        </button>
+        <button class="rail-btn" data-panel="titles" aria-label="Titles and Subtitles" title="Titles & Captions">
+          <span data-icon="type" aria-hidden="true"></span>
+          <span class="rail-label">Text</span>
+        </button>
+        <button class="rail-btn" data-panel="color" aria-label="Color LUTs" title="Film LUTs & Looks">
+          <span data-icon="aperture" aria-hidden="true"></span>
+          <span class="rail-label">Looks</span>
+        </button>
+        <button class="rail-btn" data-panel="effects" aria-label="Video Effects" title="Visual Effects">
+          <span data-icon="sparkles" aria-hidden="true"></span>
+          <span class="rail-label">FX</span>
+        </button>
+        <button class="rail-btn" data-panel="transitions" aria-label="Transitions" title="Transitions">
+          <span data-icon="transition" aria-hidden="true"></span>
+          <span class="rail-label">Cuts</span>
+        </button>
+        <button class="rail-btn" data-panel="stickers" aria-label="Vector Graphics" title="Vector Overlays">
+          <span data-icon="shapes" aria-hidden="true"></span>
+          <span class="rail-label">Art</span>
+        </button>
+        <div class="rail-spacer"></div>
+        <button class="rail-btn rail-mcp" data-panel="mcp" aria-label="MCP AI Studio" title="MCP AI Assistant Bridge">
+          <span data-icon="cpu" aria-hidden="true"></span>
+          <span class="rail-label">MCP</span>
+        </button>
+      </nav>
+
+      <!-- Left Library Drawer -->
+      <aside class="library-drawer" id="library-drawer" aria-label="Library contents">
+        <div class="drawer-header">
+          <h2 class="drawer-title" id="drawer-title">Media Bin</h2>
+          <div class="drawer-actions" id="drawer-actions"></div>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+      </aside>
+
+      <!-- Center Cinema Preview Stage -->
+      <section class="monitor-stage" aria-label="Video preview monitor">
+        <div class="monitor-viewport" id="monitor-viewport">
+          <div class="canvas-frame" id="canvas-frame">
+            <canvas id="preview-canvas" width="1280" height="720" aria-label="Live video composition canvas"></canvas>
+            <canvas id="guides-canvas" width="1280" height="720" aria-hidden="true" hidden></canvas>
+            <div class="stage-empty-overlay" id="stage-empty">
+              <div class="stage-empty-mark" data-icon="aperture" aria-hidden="true"></div>
+              <p class="stage-empty-title">Film Gate Ready</p>
+              <p class="stage-empty-sub">Import footage, drop files here, or connect an AI agent via MCP to assemble your cut.</p>
+              <div class="stage-empty-actions">
+                <button class="btn-subtle" id="btn-empty-import" type="button">Import Media</button>
+                <button class="btn-ghost" id="btn-empty-title" type="button">Add Opening Title</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Live Scopes Panel -->
+          <div class="scopes-drawer" id="scopes-drawer" hidden aria-label="Video and audio scopes">
+            <div class="scope-box">
+              <div class="scope-label">RGB PARADE / LUMA</div>
+              <canvas id="scope-canvas" width="220" height="104"></canvas>
+            </div>
+            <div class="scope-box">
+              <div class="scope-label">STEREO MASTER VU</div>
+              <canvas id="vu-canvas" width="220" height="44"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cinema Transport Bar -->
+        <div class="transport-bar" role="region" aria-label="Playback transport">
+          <div class="transport-left">
+            <div class="timecode-display" aria-live="off">
+              <span class="tc-current" id="tc-current">00:00:00:00</span>
+              <span class="tc-sep">/</span>
+              <span class="tc-total" id="tc-total">00:00:00:00</span>
+            </div>
+          </div>
+
+          <div class="transport-center" role="group" aria-label="Playback controls">
+            <button class="icon-btn" id="btn-jump-start" data-icon="skipBack" aria-label="Jump to start" title="Start (Home)"></button>
+            <button class="icon-btn" id="btn-prev-frame" data-icon="stepBack" aria-label="Previous frame" title="Previous Frame (←)"></button>
+            <button class="play-btn" id="btn-play" data-icon="play" aria-label="Play or pause" title="Play / Pause (Space)"></button>
+            <button class="icon-btn" id="btn-next-frame" data-icon="stepForward" aria-label="Next frame" title="Next Frame (→)"></button>
+            <button class="icon-btn" id="btn-jump-end" data-icon="skipForward" aria-label="Jump to end" title="End (End)"></button>
+          </div>
+
+          <div class="transport-right">
+            <button class="icon-btn" id="btn-loop" data-icon="repeat" aria-label="Toggle loop playback" aria-pressed="false" title="Loop Playback"></button>
+            <button class="icon-btn" id="btn-guides" data-icon="grid" aria-label="Toggle safe frame guides" aria-pressed="false" title="Rule of Thirds & Safe Guides"></button>
+            <button class="icon-btn" id="btn-scopes" data-icon="activity" aria-label="Toggle RGB scopes and VU meter" aria-pressed="false" title="Live Scopes & VU Meter"></button>
+            <select id="playback-rate" class="compact-select" aria-label="Preview speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1.0×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2.0×</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Precision Inspector -->
+      <aside class="inspector-panel" id="inspector-panel" aria-label="Clip property inspector">
+        <div class="inspector-tabs" role="tablist" aria-label="Inspector sections">
+          <button class="insp-tab active" role="tab" aria-selected="true" data-tab="transform">Frame</button>
+          <button class="insp-tab" role="tab" aria-selected="false" data-tab="color">Color</button>
+          <button class="insp-tab" role="tab" aria-selected="false" data-tab="fx">FX & Key</button>
+          <button class="insp-tab" role="tab" aria-selected="false" data-tab="motion">Motion</button>
+          <button class="insp-tab" role="tab" aria-selected="false" data-tab="audio">Audio</button>
+          <button class="insp-tab" role="tab" aria-selected="false" data-tab="text">Text</button>
+        </div>
+        <div class="inspector-body" id="inspector-body"></div>
+      </aside>
+    </main>
+
+    <!-- Horizontal Resize Handle between Stage & Timeline -->
+    <div class="timeline-resizer" id="timeline-resizer" role="separator" aria-orientation="horizontal" aria-label="Resize timeline height" tabindex="0"></div>
+
+    <!-- Bottom Multi-Track Timeline -->
+    <section class="timeline-dock" id="timeline-dock" aria-label="Multi-track timeline">
+      <div class="timeline-toolbar">
+        <div class="tl-tools-left" role="toolbar" aria-label="Timeline editing tools">
+          <button class="tool-chip active" id="tool-select" data-tool="select" aria-pressed="true" title="Select / Move Tool (V)">
+            <span data-icon="cursor" aria-hidden="true"></span>
+            <span>Select</span>
+          </button>
+          <button class="tool-chip" id="tool-razor" data-tool="razor" aria-pressed="false" title="Razor Blade Split Tool (B)">
+            <span data-icon="scissors" aria-hidden="true"></span>
+            <span>Razor</span>
+          </button>
+
+          <span class="topbar-divider" aria-hidden="true"></span>
+
+          <button class="icon-btn" id="btn-split-playhead" data-icon="split" aria-label="Split clip at playhead" title="Split at Playhead (S)"></button>
+          <button class="icon-btn" id="btn-duplicate-clip" data-icon="copy" aria-label="Duplicate selected clip" title="Duplicate Clip (Ctrl+D)"></button>
+          <button class="icon-btn" id="btn-detach-audio" data-icon="audioSplit" aria-label="Detach audio from video" title="Detach Audio"></button>
+          <button class="icon-btn" id="btn-freeze-frame" data-icon="snowflake" aria-label="Insert freeze frame" title="Freeze Frame at Playhead"></button>
+          <button class="icon-btn" id="btn-auto-silence" data-icon="waveformCut" aria-label="Auto cut silences" title="Auto-Cut Silences"></button>
+          <button class="icon-btn" id="btn-delete-clip" data-icon="trash" aria-label="Delete clip" title="Delete (Del) / Ripple (Shift+Del)"></button>
+
+          <span class="topbar-divider" aria-hidden="true"></span>
+
+          <button class="icon-btn" id="btn-add-marker" data-icon="flag" aria-label="Add marker at playhead" title="Add Marker (M)"></button>
+          <button class="icon-btn active" id="btn-snap-toggle" data-icon="magnet" aria-label="Toggle magnetic snap" aria-pressed="true" title="Magnetic Snap (N)"></button>
+        </div>
+
+        <div class="tl-tools-right">
+          <div class="add-track-menu">
+            <button class="btn-mini" id="btn-add-vtrack" type="button" title="Add Video Overlay Track">+ Video</button>
+            <button class="btn-mini" id="btn-add-ttrack" type="button" title="Add Text Track">+ Text</button>
+            <button class="btn-mini" id="btn-add-atrack" type="button" title="Add Audio Track">+ Audio</button>
+          </div>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <button class="icon-btn" id="btn-zoom-out" data-icon="zoomOut" aria-label="Zoom out timeline" title="Zoom Out (-)"></button>
+          <input id="timeline-zoom" type="range" min="20" max="260" value="80" class="zoom-slider" aria-label="Timeline zoom scale" />
+          <button class="icon-btn" id="btn-zoom-in" data-icon="zoomIn" aria-label="Zoom in timeline" title="Zoom In (+)"></button>
+          <button class="icon-btn" id="btn-zoom-fit" data-icon="maximize" aria-label="Fit timeline to view" title="Fit Timeline (Z)"></button>
+        </div>
+      </div>
+
+      <div class="timeline-grid" id="timeline-grid">
+        <div class="track-headers-col">
+          <div class="ruler-corner">
+            <span class="corner-label">TRACKS</span>
+          </div>
+          <div class="track-headers-list" id="track-headers-list"></div>
+        </div>
+
+        <div class="timeline-scroll" id="timeline-scroll">
+          <div class="timeline-canvas-inner" id="timeline-canvas-inner">
+            <div class="ruler-bar" id="ruler-bar" role="slider" aria-label="Timeline scrubber" tabindex="0">
+              <canvas id="ruler-canvas" height="30"></canvas>
+              <div class="markers-layer" id="markers-layer"></div>
+            </div>
+            <div class="tracks-lanes" id="tracks-lanes"></div>
+            <div class="snap-guide-line" id="snap-guide-line" hidden></div>
+            <div class="playhead-line" id="playhead-line" aria-hidden="true">
+              <div class="playhead-head"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Export Modal Dialog -->
+  <div class="modal-backdrop" id="export-modal" hidden role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="export-modal-title" class="modal-title">Master & Export</h2>
+          <p class="modal-sub">Compile multi-track timeline through local FFmpeg pipeline</p>
+        </div>
+        <button class="icon-btn" data-close-modal="export-modal" data-icon="close" aria-label="Close export dialog"></button>
+      </div>
+      <form id="export-form" class="modal-form">
+        <div class="field-row">
+          <label for="exp-path">Destination Path</label>
+          <div class="input-with-btn">
+            <input id="exp-path" type="text" value="/tmp/kinoform-export.mp4" required />
+            <button type="button" class="btn-subtle" id="btn-browse-export">Browse</button>
+          </div>
+        </div>
+        <div class="field-grid-2">
+          <div class="field-row">
+            <label for="exp-format">Container</label>
+            <select id="exp-format">
+              <option value="mp4" selected>MP4 (Universal)</option>
+              <option value="mov">MOV (ProRes / Cinema)</option>
+              <option value="webm">WebM (VP9 + Opus)</option>
+              <option value="gif">Animated GIF (Palette)</option>
+              <option value="mp3">Audio Only (MP3)</option>
+              <option value="wav">Audio Only (WAV Lossless)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="exp-codec">Video Codec</label>
+            <select id="exp-codec">
+              <option value="libx264" selected>H.264 (libx264)</option>
+              <option value="libx265">H.265 / HEVC (libx265)</option>
+              <option value="libvpx-vp9">VP9 (libvpx-vp9)</option>
+              <option value="libsvtav1">AV1 (SVT-AV1)</option>
+              <option value="prores">Apple ProRes 422 HQ</option>
+              <option value="gif">GIF Palette</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-grid-3">
+          <div class="field-row">
+            <label for="exp-res">Resolution</label>
+            <select id="exp-res">
+              <option value="canvas" selected>Match Canvas</option>
+              <option value="3840x2160">4K UHD (3840×2160)</option>
+              <option value="1920x1080">1080p HD (1920×1080)</option>
+              <option value="1280x720">720p (1280×720)</option>
+              <option value="1080x1920">Vertical 9:16 (1080×1920)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="exp-fps">Frame Rate</label>
+            <select id="exp-fps">
+              <option value="24">24 fps</option>
+              <option value="30" selected>30 fps</option>
+              <option value="60">60 fps</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="exp-hw">Acceleration</label>
+            <select id="exp-hw">
+              <option value="none" selected>CPU Software</option>
+              <option value="vaapi">Linux VAAPI</option>
+              <option value="nvenc">NVIDIA NVENC</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="slider-label-row">
+            <label for="exp-crf">Quality (CRF — lower is sharper)</label>
+            <span class="mono-val" id="exp-crf-val">18</span>
+          </div>
+          <input id="exp-crf" type="range" min="12" max="32" value="18" />
+        </div>
+
+        <div class="export-progress-box" id="export-progress-box" hidden>
+          <div class="slider-label-row">
+            <span id="export-status-text">Rendering frames...</span>
+            <span class="mono-val" id="export-speed-text">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="export-progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" data-close-modal="export-modal">Cancel</button>
+          <button type="submit" class="btn-primary" id="btn-export-submit">Start Render</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-backdrop" id="shortcuts-modal" hidden role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div class="modal-card modal-compact">
+      <div class="modal-header">
+        <div>
+          <h2 id="shortcuts-title" class="modal-title">Atelier Keymap</h2>
+          <p class="modal-sub">Non-linear editing shortcuts</p>
+        </div>
+        <button class="icon-btn" data-close-modal="shortcuts-modal" data-icon="close" aria-label="Close shortcuts"></button>
+      </div>
+      <div class="shortcuts-grid">
+        <div><kbd>Space</kbd><span>Play / Pause</span></div>
+        <div><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd><span>Shuttle Back / Stop / Fast</span></div>
+        <div><kbd>←</kbd> <kbd>→</kbd><span>Step 1 Frame</span></div>
+        <div><kbd>S</kbd><span>Split Clip at Playhead</span></div>
+        <div><kbd>V</kbd> / <kbd>B</kbd><span>Select / Razor Tool</span></div>
+        <div><kbd>Del</kbd><span>Delete Selected Clip</span></div>
+        <div><kbd>Shift+Del</kbd><span>Ripple Delete</span></div>
+        <div><kbd>Ctrl+D</kbd><span>Duplicate Clip</span></div>
+        <div><kbd>M</kbd><span>Add Marker at Playhead</span></div>
+        <div><kbd>N</kbd><span>Toggle Magnetic Snap</span></div>
+        <div><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Shift+Z</kbd><span>Undo / Redo</span></div>
+        <div><kbd>+</kbd> / <kbd>-</kbd> / <kbd>Z</kbd><span>Zoom Timeline / Fit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Live Region -->
+  <div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

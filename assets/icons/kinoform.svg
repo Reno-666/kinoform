@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Kinoform Studio Icon">
+  <defs>
+    <linearGradient id="bg-obsidian" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#211e1a"/>
+      <stop offset="55%" stop-color="#151311"/>
+      <stop offset="100%" stop-color="#0d0c0a"/>
+    </linearGradient>
+    <linearGradient id="amber-blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2b866"/>
+      <stop offset="52%" stop-color="#e08a3c"/>
+      <stop offset="100%" stop-color="#b85d22"/>
+    </linearGradient>
+    <linearGradient id="paper-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f2ea"/>
+      <stop offset="100%" stop-color="#d7ccbe"/>
+    </linearGradient>
+    <linearGradient id="rim-brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2ece3" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#e08a3c" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#f2ece3" stop-opacity="0.06"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Archival squircle body -->
+  <rect x="28" y="28" width="456" height="456" rx="108" fill="url(#bg-obsidian)" stroke="url(#rim-brass)" stroke-width="4"/>
+
+  <!-- Subtle inner aperture frame -->
+  <rect x="54" y="54" width="404" height="404" rx="84" fill="none" stroke="#f2ece3" stroke-opacity="0.07" stroke-width="2"/>
+
+  <!-- 35mm film sprocket perforations (left & right rails) -->
+  <g fill="#f2ece3" fill-opacity="0.18">
+    <rect x="78" y="128" width="22" height="32" rx="6"/>
+    <rect x="78" y="196" width="22" height="32" rx="6"/>
+    <rect x="78" y="284" width="22" height="32" rx="6"/>
+    <rect x="78" y="352" width="22" height="32" rx="6"/>
+
+    <rect x="412" y="128" width="22" height="32" rx="6"/>
+    <rect x="412" y="196" width="22" height="32" rx="6"/>
+    <rect x="412" y="284" width="22" height="32" rx="6"/>
+    <rect x="412" y="352" width="22" height="32" rx="6"/>
+  </g>
+
+  <!-- Precision optical registration crosshair ticks -->
+  <g stroke="#e08a3c" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round">
+    <line x1="256" y1="68" x2="256" y2="86"/>
+    <line x1="256" y1="426" x2="256" y2="444"/>
+  </g>
+
+  <!-- Monogram K + Cinematic Splice Frame -->
+  <g filter="url(#soft-shadow)">
+    <!-- Vertical film pillar of K -->
+    <path d="M148 132 H198 V380 H148 Z" rx="10" fill="url(#paper-ink)"/>
+    <!-- Upper diagonal blade (tungsten amber splice) -->
+    <path d="M212 248 L334 132 H388 L266 252 Z" fill="url(#amber-blade)"/>
+    <!-- Lower diagonal wing -->
+    <path d="M236 254 L276 226 L388 380 H330 L212 270 Z" fill="url(#paper-ink)"/>
+    <!-- Precision splice playhead diamond -->
+    <polygon points="212,256 232,236 252,256 232,276" fill="#141210" stroke="#f2b866" stroke-width="4"/>
+  </g>
+
+  <!-- Subtle bottom film-gate gauge line -->
+  <rect x="148" y="402" width="216" height="4" rx="2" fill="#f2ece3" fill-opacity="0.14"/>
+  <rect x="148" y="402" width="96" height="4" rx="2" fill="url(#amber-blade)"/>
+</svg>
